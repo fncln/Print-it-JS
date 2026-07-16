@@ -16,3 +16,18 @@ const slides = [
 		"tagLine":"Autocollants <span>avec découpe laser sur mesure</span>"
 	}
 ]
+
+/* Récupération des flèches du carrousel */
+const arrowLeft = document.querySelector('.arrow_left');
+const arrowRight = document.querySelector('.arrow_right');
+
+/* Ecoute et test du click sur la flèche gauche */
+arrowLeft.addEventListener('click', () => {
+	console.log('Flèche gauche cliquée');
+});
+
+/* Ecoute et test du click sur la flèche droite */
+arrowRight.addEventListener('click', () => {
+	console.log('Flèche droite cliquée');
+});
+
