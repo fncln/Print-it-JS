@@ -16,10 +16,33 @@ const slides = [
 		"tagLine":"Autocollants <span>avec découpe laser sur mesure</span>"
 	}
 ]
+console.log(slides.length);
+/* Résultat attendu : 4 */
+
 
 /* Récupération des flèches du carrousel */
 const arrowLeft = document.querySelector('.arrow_left');
 const arrowRight = document.querySelector('.arrow_right');
+
+/* Récupération du conteneur des points */
+const dotsContainer = document.querySelector('.dots');
+
+/* Boucle du tableau "slides" pour créer un point par image */
+for (let i = 0; i < slides.length; i++) {
+	/* Création d'un élément div pour chaque point */
+	const dot = document.createElement('div');
+
+	/* Ajout de la classe CSS de base 'dot' à chaque point */
+	dot.classList.add('dot');
+
+	/* Ajout de la classe CSS 'dot_selected' au premier point */
+	if (i === 0) {
+        dot.classList.add('dot_selected');
+    }
+
+	/* Ajout des points au conteneur de points */
+	dotsContainer.appendChild(dot);
+}
 
 /* Ecoute et test du click sur la flèche gauche */
 arrowLeft.addEventListener('click', () => {
