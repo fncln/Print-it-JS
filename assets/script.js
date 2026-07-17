@@ -70,6 +70,10 @@ function updateCarousel() {
 arrowLeft.addEventListener('click', () => {
 	/* Décrémentation de l'index de la slide actuelle */
 	currentSlide--;
+	/* bouclage de l'index si on dépasse les limites du tableau */
+	if (currentSlide < 0) {
+		currentSlide = slides.length - 1; 
+	}
 	/* Appel de la fonction  pour appliquer les changements visuels du carrousel */
 	updateCarousel();
 	console.log('Flèche gauche cliquée. Slide :', currentSlide);
@@ -79,8 +83,13 @@ arrowLeft.addEventListener('click', () => {
 arrowRight.addEventListener('click', () => {
 	/* Incrémentation de l'index de la slide actuelle */
 	currentSlide++;
+	/* bouclage de l'index si on dépasse les limites du tableau */
+	if (currentSlide >= slides.length) {
+		currentSlide = 0;
+	}
 	/* Appel de la fonction  pour appliquer les changements visuels du carrousel */
 	updateCarousel();
+	
 	console.log('Flèche droite cliquée. Slide :', currentSlide);
 });
 
