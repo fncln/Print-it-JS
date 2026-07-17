@@ -19,13 +19,19 @@ const slides = [
 console.log(slides.length);
 /* Résultat attendu : 4 */
 
-
 /* Récupération des flèches du carrousel */
 const arrowLeft = document.querySelector('.arrow_left');
 const arrowRight = document.querySelector('.arrow_right');
 
 /* Récupération du conteneur des points */
 const dotsContainer = document.querySelector('.dots');
+
+/* Récupération de l'image et du texte du carrousel */
+const bannerImage = document.querySelector('.banner-img');
+const bannerText = document.querySelector('#banner p');
+
+/* Variable pour suivre l'index de la slide actuelle */
+let currentSlide = 0; 
 
 /* Boucle du tableau "slides" pour créer un point par image */
 for (let i = 0; i < slides.length; i++) {
@@ -44,13 +50,37 @@ for (let i = 0; i < slides.length; i++) {
 	dotsContainer.appendChild(dot);
 }
 
+function updateCarousel() {
+	/* Mise à jour de l'image et du texte du carrousel en fonction de l'index actuel */
+	bannerImage.src = `assets/images/slideshow/${slides[currentSlide].image}`;
+	bannerText.innerHTML = slides[currentSlide].tagLine;
+	/* Mise à jour de la classe CSS 'dot_selected' pour le point correspondant à l'image actuelle */
+	const dots = document.querySelectorAll('.dot');
+	dots.forEach((dot, index) => { 
+		if (index === currentSlide) {
+			dot.classList.add('dot_selected'); 
+		} else {
+			dot.classList.remove('dot_selected');
+		}
+	});
+}
+
+
 /* Ecoute et test du click sur la flèche gauche */
 arrowLeft.addEventListener('click', () => {
-	console.log('Flèche gauche cliquée');
+	/* Décrémentation de l'index de la slide actuelle */
+	currentSlide--;
+	/* Appel de la fonction  pour appliquer les changements visuels du carrousel */
+	updateCarousel();
+	console.log('Flèche gauche cliquée. Slide :', currentSlide);
 });
 
 /* Ecoute et test du click sur la flèche droite */
 arrowRight.addEventListener('click', () => {
-	console.log('Flèche droite cliquée');
+	/* Incrémentation de l'index de la slide actuelle */
+	currentSlide++;
+	/* Appel de la fonction  pour appliquer les changements visuels du carrousel */
+	updateCarousel();
+	console.log('Flèche droite cliquée. Slide :', currentSlide);
 });
 
